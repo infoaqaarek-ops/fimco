@@ -1,9 +1,9 @@
 {
   "servers": [
     {
-      "companyName": "medinest2",
+      "companyName": "medinest",
       "serverUrl": "http://192.168.1.54:8069",
-      "dbName": "medinest2",
+      "dbName": "medinest",
       "active": 1
     }
   ]
