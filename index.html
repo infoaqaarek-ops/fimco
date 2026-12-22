@@ -254,6 +254,7 @@ html[dir="rtl"] .chev{transform:scaleX(-1)}
   <div class="viewer-bar">
     <button class="icon-btn" id="viewerClose" onclick="closeViewer()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     <strong id="viewerTitle"></strong>
+    <a class="icon-btn" id="viewerOpen" target="_blank" rel="noopener" aria-label="Open in new tab"><i class="fa-solid fa-up-right-from-square"></i></a>
     <a class="icon-btn" id="viewerDownload" download aria-label="Download"><i class="fa-solid fa-download"></i></a>
   </div>
   <div class="viewer-body" id="viewerBody"></div>
@@ -273,6 +274,7 @@ function openViewer(kind){
     ? (ar ? 'الملف التعريفي للشركة' : 'Company Profile')
     : (ar ? 'العرض التقديمي للشركة' : 'Company Presentation');
   document.getElementById('viewerDownload').href = file;
+  document.getElementById('viewerOpen').href = file;
   document.getElementById('viewer').hidden = false;
   document.body.style.overflow = 'hidden';
   history.pushState({viewer:true}, '');
@@ -297,12 +299,19 @@ function loadScript(src){
 
 // Draws every page, so the PDF also shows inside the page on phones
 async function showPdf(file, body, run, ar){
-  if(location.protocol === 'file:') return frame(file, body);
+  const desktop = navigator.pdfViewerEnabled && matchMedia('(pointer:fine)').matches;
+  if(location.protocol === 'file:' || desktop) return frame(file, body);
   body.innerHTML = '<p class="viewer-msg">' + (ar ? 'جارٍ التحميل…' : 'Loading…') + '</p>';
   try{
     if(!window.pdfjsLib) await loadScript(PDFJS + 'pdf.min.js');
     pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js';
-    const pdf = await pdfjsLib.getDocument(file).promise;
+    const pdf = await pdfjsLib.getDocument({
+      url: file,
+      disableFontFace: true,
+      cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'
+    }).promise;
     if(run !== viewerRun) return;
     body.innerHTML = '';
     for(let n = 1; n <= pdf.numPages; n++){
