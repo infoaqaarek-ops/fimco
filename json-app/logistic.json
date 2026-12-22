@@ -2,7 +2,7 @@
   "servers": [
     {
       "companyName": "traccar_fleet",
-      "serverUrl": "http://192.168.8.248:8069",
+      "serverUrl": "http://192.168.1.54:8069",
       "dbName": "traccar_fleet",
       "active": 1
     }
