@@ -1,9 +1,9 @@
 {
   "servers": [
     {
-      "companyName": "primedaily-test2-42964057",
-      "serverUrl": "https://primedaily-test2-42964057.dev.odoo.com",
-      "dbName": "primedaily-test2-42964057",
+      "companyName": "primedaily-test2-45081030",
+      "serverUrl": "https://primedaily-test2-45081030.dev.odoo.com",
+      "dbName": "primedaily-test2-45081030",
       "active": 1
     }
   ]
